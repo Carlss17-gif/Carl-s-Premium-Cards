@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarjeta Premium</title>
+
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+
+<body>
+
+<div class="wallet">
+
+  <div class="card" id="card">
+
+    <div class="stage">
+
+      <div class="inner" id="inner">
+
+        <!-- FRENTE -->
+        <div class="face front">
+
+          <div class="stars"></div>
+
+          <div class="content">
+            <div class="top">
+                <img src="logo.png" class="logo">
+                <span class="emboss" id="cardType">BLACK</span>
+              </div>
+              <div class="bottom-right">
+
+              <div class="chip"></div>
+
+             <div class="contactless">
+              <div class="chip-dot"></div>
+              <span class="wave w1"></span>
+              <span class="wave w2"></span>
+              <span class="wave w3"></span>
+            </div>
+
+            </div>
+              <div class="number emboss" id="cardNumber"> C4RI JR06 00AX 0001
+              </div>
+
+            <div class="bottom"></div>
+          </div>
+
+        </div>
+
+        <!-- ATRÁS -->
+        <div class="face back">
+
+          <div class="terminal"></div>
+
+          <div class="back-content">
+
+            <div class="top-line"></div>
+
+            <div class="magnetic-band"></div>
+
+            <div class="main">
+
+              <div class="left">
+                <div class="oax-band">OAX</div>
+                <div class="promo">
+                  COMBO FAMOUS STAR CON QUESO
+                </div>
+              </div>
+
+              <div class="right">
+                <canvas id="qr"></canvas>
+              </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="footer">
+
+              <div class="logo">
+                <img src="logo.png" alt="logo">
+              </div>
+
+              <div class="terms">
+                APLICA TERMINOS Y CONDICIONES. VIGENCIA AL 31 DE DICIEMBRE DE 2026. NO VALIDO CON OTRAS PROMOCIONES. NO CANJEABLE POR EFECTIVO.
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
