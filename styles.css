@@ -197,7 +197,7 @@ body {
 }
 /*aqui empiezan modificaciones*/
 .top-line{
-  height:20px; 
+  height:0px; 
 }
 
 .magnetic-band{
@@ -224,8 +224,43 @@ body {
   border-radius:0;
 }
 
-.card.black{
-  background:linear-gradient(135deg,#0a0a0a,#000,#1a1a1a);
+/* 🥇 GOLD (metal fino, no amarillo chillón) */
+.card.gold .front,
+.card.gold .back {
+  background: linear-gradient(135deg,
+    #2c2200 0%,
+    #6e5a1a 25%,
+    #c2a648 50%,
+    #8a6f2a 75%,
+    #2c2200 100%
+  );
+  color: #000;
+}
+
+/* 🥈 SILVER (plateado elegante) */
+.card.platinum .front,
+.card.platinum .back {
+  background: linear-gradient(135deg,
+    #1f1f1f 0%,
+    #5a5a5a 25%,
+    #bfbfbf 50%,
+    #6e6e6e 75%,
+    #1f1f1f 100%
+  );
+  color: #000;
+}
+
+/* 🖤 BLACK METAL (tipo Apple Card negra) */
+.card.black .front,
+.card.black .back {
+  background: linear-gradient(135deg,
+    #050505 0%,
+    #1a1a1a 40%,
+    #2a2a2a 50%,
+    #1a1a1a 60%,
+    #050505 100%
+  );
+  color: #fff;
 }
 
 .card.black .magnetic-band{
@@ -233,20 +268,12 @@ body {
 }
 
 
-.card.gold{
-  background:linear-gradient(135deg,#caa94a,#f5e08a,#b8962e);
-  color:#000;
-}
 
 .card.gold .magnetic-band{
   background:linear-gradient(90deg,#7a5a00,#ffd86b,#b88a1a,#fff1a8,#6b4b00);
 }
 
 
-.card.platinum{
-  background:linear-gradient(135deg,#d8d8d8,#ffffff,#bfbfbf);
-  color:#000;
-}
 
 .card.platinum .magnetic-band{
   background:linear-gradient(90deg,#666,#eee,#999,#fff,#777);
@@ -268,16 +295,28 @@ body {
   gap:8px;
 }
 
-.oax-band{
-  height:15px; 
-  width:90%;
-  background:linear-gradient(90deg,#bbb,#eee,#aaa,#ddd);
-  border-radius:6px;
-  display:flex;
-  align-items:center;
-  padding-left:10px;
-  font-weight:bold;
-  color:#000;
+.oax-band {
+  height: 15px;
+  width: 90%;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  font-weight: bold;
+}
+.card.gold .oax-band {
+  background: linear-gradient(90deg,#7a5a00,#ffd86b,#b88a1a);
+  color: #000;
+}
+
+.card.platinum .oax-band {
+  background: linear-gradient(90deg,#8a8a8a,#e6e6e6,#8a8a8a);
+  color: #000;
+}
+
+.card.black .oax-band {
+  background: linear-gradient(90deg,#1a1a1a,#3a3a3a,#1a1a1a);
+  color: #fff;
 }
 
 .promo{
@@ -329,9 +368,10 @@ body {
   border-top:1px solid rgba(255,255,255,0.15);
 }
 
-.logo img{
-  width:50px;
-  opacity:0.9;
+.logo img {
+  width: 50px;
+  transform: scale(1.4);
+  transform-origin: left center;
 }
 
 
@@ -363,6 +403,8 @@ body {
 
 .logo {
   height: 40px;
+  transform: scale(1.4);
+  transform-origin: left center;
 }
 
 .emboss {
@@ -412,7 +454,7 @@ body {
   }
 
   .logo-small {
-    height: 20px;
+    height: 200px;
   }
 }
 
@@ -425,12 +467,12 @@ body {
 }
 
 .qr-silver {
-  background: #c0c0c0 !important;
+  background: #400d0d !important;
 }
 
 .qr-gold {
-  background: linear-gradient(145deg, #ffcc66, #ff6a00) !important;
-  box-shadow: 0 0 18px rgba(255, 140, 0, 0.35);
+  background: linear-gradient(145deg, #ed9f04, #492105) !important;
+  box-shadow: 0 0 18px rgba(211, 151, 77, 0.35);
 }
 
 .qr-wrapper canvas {
