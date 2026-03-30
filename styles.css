@@ -201,7 +201,7 @@ body {
 }
 
 .magnetic-band{
-  height:250px;
+  height:50px;
   margin-top:.3px;
 
   width:calc(100% + 24px);  
