@@ -88,10 +88,22 @@ card.addEventListener("pointerup", () => {
 });
 
 function generarQR(id, theme) {
-  const bg =
-    theme === "gold" ? "#ff8c00" :
-    theme === "silver" ? "#c0c0c0" :
-    "#0a0a0a";
+
+  let dark, light;
+
+  if (theme === "gold") {
+    dark  = "#3a2f0b";   // marrón profundo (mejor que negro puro)
+    light = "#d4b75f";   // dorado apagado elegante
+  } 
+  else if (theme === "platinum") {
+    dark  = "#2b2b2b";   // gris carbón
+    light = "#cfcfcf";   // plateado suave
+  } 
+  else {
+    // black card
+    dark  = "#d0d0d0";   // gris claro (no blanco)
+    light = "#0a0a0a";   // negro profundo
+  }
 
   QRCode.toCanvas(
     document.getElementById("qr"),
@@ -100,17 +112,11 @@ function generarQR(id, theme) {
       width: 90,
       margin: 1,
       color: {
-        dark: "#111",
-        light: bg
+        dark: dark,
+        light: light
       }
     }
   );
-
-  qrWrapper.classList.remove("qr-black", "qr-silver", "qr-gold");
-
-  if (theme === "gold") qrWrapper.classList.add("qr-gold");
-  else if (theme === "silver") qrWrapper.classList.add("qr-silver");
-  else qrWrapper.classList.add("qr-black");
 }
 
 async function cargarPromocion() {
@@ -128,43 +134,81 @@ async function cargarPromocion() {
   if (!data.length) return;
 
   const promo = data[0].promocion;
-  document.getElementById("promoText").innerText = promo;
+document.getElementById("promoText").innerText = promo;
 
-  const p = promo.toLowerCase();
+// 👇 normalizamos texto
+const p = promo.toLowerCase();
 
-  let theme = "black";
-  let label = "BLACK";
+// 🎯 detectar tipo de tarjeta desde promo
+let theme = "black";
+let label = "BLACK";
 
-  if (p.includes("dorada")) {
-    theme = "gold";
-    label = "GOLD";
-    document.documentElement.style.setProperty("--card-1", "#3a2f00");
-    document.documentElement.style.setProperty("--card-2", "#ffcc66");
-    document.documentElement.style.setProperty("--line", "rgba(255,140,0,0.4)");
+if (p.includes("gold") || p.includes("oro") || p.includes("famous star")) {
+  theme = "gold";
+  label = "GOLD";
+  card.classList.remove("black", "platinum");
+  card.classList.add("gold");
+
+} else if (p.includes("platinum")||p.includes("gris")|| p.includes("premium")) {
+  theme = "platinum";
+  label = "PLATINUM";
+  card.classList.remove("black", "gold");
+  card.classList.add("platinum");
+
+} else {
+  theme = "black";
+  label = "BLACK";
+  card.classList.remove("gold", "platinum");
+  card.classList.add("black");
+}
+
+// 👇 UI update
+cardType.innerText = label;
+
+const short = userId.slice(0, 4).toUpperCase();
+cardNumber.innerText = `C4RI JR06 00AX ${short}`;
+
+generarQR(userId, theme);
+  
+  const band = document.getElementById("metalBand");
+
+if (!band) {
+  console.error("No existe metalBand en el HTML");
+} else {
+  if (theme === "gold") {
+    band.style.background = "linear-gradient(90deg, #7a5a00, #ffd700, #7a5a00)";
+    band.style.boxShadow = "0 0 14px rgba(255, 215, 0, 0.5)";
   }
 
-  else if (p.includes("gris") || p.includes("plata")) {
-    theme = "silver";
-    label = "PLATINUM";
-    document.documentElement.style.setProperty("--card-1", "#1a1a1a");
-    document.documentElement.style.setProperty("--card-2", "#c0c0c0");
-    document.documentElement.style.setProperty("--line", "rgba(192,192,192,0.35)");
+  else if (theme === "silver"||theme === "gris") {
+    band.style.background = "linear-gradient(90deg, #8a8a8a, #e6e6e6, #8a8a8a)";
+    band.style.boxShadow = "0 0 12px rgba(200, 200, 200, 0.4)";
   }
 
   else {
-    theme = "black";
-    label = "BLACK";
-    document.documentElement.style.setProperty("--card-1", "#0a0a0a");
-    document.documentElement.style.setProperty("--card-2", "#1a1a1a");
-    document.documentElement.style.setProperty("--line", "rgba(255,255,255,0.15)");
+    band.style.background = "linear-gradient(90deg, #1a1a1a, #3a3a3a, #1a1a1a)";
+    band.style.boxShadow = "0 0 10px rgba(255,255,255,0.08)";
+  }
+}
+const oax = document.querySelector(".oax-band");
+
+if (oax) {
+  if (theme === "gold") {
+    oax.style.background = "linear-gradient(90deg,#7a5a00,#ffd86b,#b88a1a)";
+    oax.style.color = "#000";
   }
 
-  cardType.innerText = label;
+  else if (theme === "platinum") {
+    oax.style.background = "linear-gradient(90deg,#8a8a8a,#e6e6e6,#8a8a8a)";
+    oax.style.color = "#000";
+  }
 
-  const short = userId.slice(0, 4).toUpperCase();
-  cardNumber.innerText = `C4RI JR06 00AX ${short}`;
-
-  generarQR(userId, theme);
+  else if (theme === "black") {
+    oax.style.background = "linear-gradient(90deg,#1a1a1a,#3a3a3a,#1a1a1a)";
+    oax.style.color = "#fff";
+  }
 }
+}
+
 
 window.addEventListener("load", cargarPromocion);
